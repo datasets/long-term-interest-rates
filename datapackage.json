@@ -1,0 +1,258 @@
+{
+  "name": "long-term-interest-rates",
+  "title": "Long-term Interest Rates (10-year Government Bond Yields) by Country",
+  "description": "Monthly long-term interest rates, mostly 10-year government bond yields, for 46 countries and the euro area, from 1953 to November 2026, with short-term rates, from the OECD. In 2026 France began paying more to borrow than Italy, and US and Japanese yields reached their highest in more than 20 years.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "10 year government bond yields by country",
+    "long-term interest rates by country",
+    "government borrowing costs",
+    "bond yields history",
+    "France Italy bond spread",
+    "Japan 10-year yield",
+    "US 10-year Treasury yield history",
+    "UK gilt yields",
+    "negative bond yields",
+    "short-term interest rates by country",
+    "OECD interest rates",
+    "interest rates since 1953"
+  ],
+  "licenses": [
+    {
+      "name": "OECD Terms of Use",
+      "title": "OECD Terms & Conditions, section 3 (Data): any use, including commercial, with credit to the OECD",
+      "path": "https://www.oecd.org/en/about/terms-conditions.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OECD, Financial market indicators: long-term and short-term interest rates (OECD Data Explorer dataflow OECD.SDD.STES:DSD_STES@DF_FINMARK)",
+      "path": "https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.STES/DSD_STES@DF_FINMARK/latest"
+    },
+    {
+      "title": "OECD Data Explorer SDMX API (how the data were retrieved)",
+      "path": "https://sdmx.oecd.org/public/rest/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "path": "data/interest-rates-monthly.csv",
+      "name": "monthly",
+      "title": "Long-term and short-term interest rates by country, monthly",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3",
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 country code; EA20 for the euro area (20 countries)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name as the OECD gives it."
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the month the rate is for."
+          },
+          {
+            "name": "long_term_rate",
+            "type": "number",
+            "description": "Long-term interest rate, percent a year: in most countries the yield on 10-year government bonds (OECD measure IRLT). Monthly averages of daily rates where the country reports them."
+          },
+          {
+            "name": "short_term_rate",
+            "type": "number",
+            "description": "Short-term interest rate, percent a year: usually the 3-month interbank rate or the rate on 3-month Treasury bills (OECD measure IR3TIB)."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/interest-rates-annual.csv",
+      "name": "annual",
+      "title": "Long-term and short-term interest rates by country, annual averages",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 country code; EA20 for the euro area (20 countries)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name as the OECD gives it."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (the OECD's annual average)."
+          },
+          {
+            "name": "long_term_rate",
+            "type": "number",
+            "description": "Long-term interest rate, percent a year: in most countries the yield on 10-year government bonds (OECD measure IRLT). Monthly averages of daily rates where the country reports them."
+          },
+          {
+            "name": "short_term_rate",
+            "type": "number",
+            "description": "Short-term interest rate, percent a year: usually the 3-month interbank rate or the rate on 3-month Treasury bills (OECD measure IR3TIB)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "france-italy-germany",
+      "title": "France now pays more to borrow than Italy",
+      "description": "10-year government bond yields, monthly, percent a year, since 2019 (OECD). France's yield rose from 3.7% in June 2026 to 4.9% in October, above Italy's 4.7%: the first months since Italy's series starts in 1991 that France paid more. Germany 3.4%.",
+      "resourceName": "monthly",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 44,
+        "marginRight": 90,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "10-year bond yield (% a year)"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "y": 0
+              }
+            ],
+            "y": "y"
+          },
+          {
+            "type": "line",
+            "x": "date",
+            "y": "long_term_rate",
+            "stroke": "#059669",
+            "strokeWidth": 2,
+            "filter": [
+              {
+                "field": "iso3",
+                "eq": "ITA"
+              },
+              {
+                "field": "date",
+                "gte": "2019-01-01"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "date",
+            "y": "long_term_rate",
+            "stroke": "#6b7280",
+            "strokeWidth": 2,
+            "filter": [
+              {
+                "field": "iso3",
+                "eq": "DEU"
+              },
+              {
+                "field": "date",
+                "gte": "2019-01-01"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "date",
+            "y": "long_term_rate",
+            "stroke": "#1d4ed8",
+            "strokeWidth": 2,
+            "filter": [
+              {
+                "field": "iso3",
+                "eq": "FRA"
+              },
+              {
+                "field": "date",
+                "gte": "2019-01-01"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2026-10-01",
+                "v": 4.68,
+                "label": "Italy"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "dx": 6,
+            "dy": 10,
+            "textAnchor": "start",
+            "fill": "#059669"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2026-11-01",
+                "v": 4.818,
+                "label": "France"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "dx": 6,
+            "dy": -8,
+            "textAnchor": "start",
+            "fill": "#1d4ed8"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2026-11-01",
+                "v": 3.296,
+                "label": "Germany"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "dx": 6,
+            "dy": 0,
+            "textAnchor": "start",
+            "fill": "#6b7280"
+          }
+        ]
+      }
+    }
+  ]
+}

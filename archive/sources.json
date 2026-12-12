@@ -1,0 +1,18 @@
+{
+  "retrieved": "2026-12-12",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "finmark-rates.csv",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK/.M+A.IRLT+IR3TIB......?format=csvfilewithlabels",
+      "bytes": 12633483,
+      "sha256": "1d21095732231a229d9391b13a6514528c7abf900d962718ec6fb318c83e41d6"
+    },
+    {
+      "name": "finmark-structure.xml",
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.STES/DSD_STES@DF_FINMARK/latest?references=all",
+      "bytes": 1758006,
+      "sha256": "0b81d0f8fa04c5585f063116c0d6e04aa694a6622d17947cba66771c94f43666"
+    }
+  ]
+}
