@@ -154,7 +154,6 @@
         ],
         "height": 380,
         "marginLeft": 44,
-        "marginRight": 90,
         "x": {
           "label": null
         },
@@ -227,17 +226,17 @@
             "type": "text",
             "staticData": [
               {
-                "date": "2026-10-01",
-                "v": 4.68,
+                "date": "2023-10-01",
+                "v": 4.885,
                 "label": "Italy"
               }
             ],
             "x": "date",
             "y": "v",
             "text": "label",
-            "dx": 6,
-            "dy": 10,
-            "textAnchor": "start",
+            "dx": 0,
+            "dy": -10,
+            "textAnchor": "middle",
             "fill": "#059669"
           },
           {
@@ -252,9 +251,9 @@
             "x": "date",
             "y": "v",
             "text": "label",
-            "dx": 6,
-            "dy": -8,
-            "textAnchor": "start",
+            "dx": 0,
+            "dy": -12,
+            "textAnchor": "end",
             "fill": "#1d4ed8"
           },
           {
@@ -269,9 +268,9 @@
             "x": "date",
             "y": "v",
             "text": "label",
-            "dx": 6,
-            "dy": 0,
-            "textAnchor": "start",
+            "dx": 0,
+            "dy": 22,
+            "textAnchor": "end",
             "fill": "#6b7280"
           }
         ]
