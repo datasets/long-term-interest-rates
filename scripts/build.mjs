@@ -26,11 +26,13 @@ function parseCsv(text) {
   }
   if (f || row.length) { row.push(f); rows.push(row); }
   const [h, ...body] = rows;
+  for (const [i, r] of body.entries()) if (r.length !== h.length && !(r.length === 1 && r[0] === "")) throw new Error(`malformed row ${i + 2}: ${r.length} fields`);
   return body.filter((r) => r.length === h.length).map((r) => Object.fromEntries(h.map((k, i) => [k, r[i]])));
 }
 
 const src = parseCsv(readFileSync(join(ROOT, "archive", "finmark-rates.csv"), "utf8"));
 const COL = { IRLT: "long_term_rate", IR3TIB: "short_term_rate" };
+const BRK = { IRLT: "long_term_break", IR3TIB: "short_term_break" }; // OECD flag B: time series break
 const monthly = new Map(), annual = new Map(), names = new Map();
 for (const r of src) {
   if (!(r.MEASURE in COL)) fail(`measure ${r.MEASURE}`);
@@ -45,6 +47,8 @@ for (const r of src) {
   const o = map.get(k);
   if (o[COL[r.MEASURE]] !== undefined) fail(`duplicate ${k} ${r.MEASURE}`);
   o[COL[r.MEASURE]] = Math.round(v * 1000) / 1000;
+  if (r.OBS_STATUS === "B") o[BRK[r.MEASURE]] = true;
+  else if (r.OBS_STATUS !== "A") fail(`status ${r.OBS_STATUS}`);
 }
 
 const esc = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
@@ -57,9 +61,9 @@ const sorted = (map) => [...map.values()].sort((a, b) => names.get(a.code).local
 
 const m = sorted(monthly).map((o) => {
   if (!/^\d{4}-\d{2}$/.test(o.period)) fail(`month ${o.period}`);
-  return { iso3: o.code, country: names.get(o.code), date: `${o.period}-01`, long_term_rate: o.long_term_rate, short_term_rate: o.short_term_rate };
+  return { iso3: o.code, country: names.get(o.code), date: `${o.period}-01`, long_term_rate: o.long_term_rate, short_term_rate: o.short_term_rate, long_term_break: o.long_term_break ?? false, short_term_break: o.short_term_break ?? false };
 });
-const a = sorted(annual).map((o) => ({ iso3: o.code, country: names.get(o.code), year: Number(o.period), long_term_rate: o.long_term_rate, short_term_rate: o.short_term_rate }));
+const a = sorted(annual).map((o) => ({ iso3: o.code, country: names.get(o.code), year: Number(o.period), long_term_rate: o.long_term_rate, short_term_rate: o.short_term_rate, long_term_break: o.long_term_break ?? false, short_term_break: o.short_term_break ?? false }));
 
 // Checks
 const latest = m.reduce((x, r) => (r.date > x ? r.date : x), "");

@@ -1,7 +1,7 @@
 {
   "name": "long-term-interest-rates",
   "title": "Long-term Interest Rates (10-year Government Bond Yields) by Country",
-  "description": "Monthly long-term interest rates, mostly 10-year government bond yields, for 46 countries and the euro area, from 1953 to November 2026, with short-term rates, from the OECD. In 2026 France began paying more to borrow than Italy, and US and Japanese yields reached their highest in more than 20 years.",
+  "description": "Monthly long-term interest rates, mostly 10-year government bond yields, for 46 countries and the euro area, from 1953 to November 2026, with short-term rates, from the OECD. Since December 2025 France's bonds have at times yielded more than Italy's, and in 2026 US and Japanese yields reached their highest in more than 20 years.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -76,6 +76,16 @@
             "name": "short_term_rate",
             "type": "number",
             "description": "Short-term interest rate, percent a year: usually the 3-month interbank rate or the rate on 3-month Treasury bills (OECD measure IR3TIB)."
+          },
+          {
+            "name": "long_term_break",
+            "type": "boolean",
+            "description": "true where the OECD flags a break in the long-term series at this observation (a change of source or bond): do not read the change from the previous period as a market move."
+          },
+          {
+            "name": "short_term_break",
+            "type": "boolean",
+            "description": "true where the OECD flags a break in the short-term series at this observation."
           }
         ]
       }
@@ -116,6 +126,16 @@
             "name": "short_term_rate",
             "type": "number",
             "description": "Short-term interest rate, percent a year: usually the 3-month interbank rate or the rate on 3-month Treasury bills (OECD measure IR3TIB)."
+          },
+          {
+            "name": "long_term_break",
+            "type": "boolean",
+            "description": "true where the OECD flags a break in the long-term series at this observation (a change of source or bond): do not read the change from the previous period as a market move."
+          },
+          {
+            "name": "short_term_break",
+            "type": "boolean",
+            "description": "true where the OECD flags a break in the short-term series at this observation."
           }
         ]
       }
@@ -124,8 +144,8 @@
   "views": [
     {
       "name": "france-italy-germany",
-      "title": "France now pays more to borrow than Italy",
-      "description": "10-year government bond yields, monthly, percent a year, since 2019 (OECD). France's yield rose from 3.7% in June 2026 to 4.9% in October, above Italy's 4.7%: the first months since Italy's series starts in 1991 that France paid more. Germany 3.4%.",
+      "title": "France's bonds now yield more than Italy's",
+      "description": "10-year government bond yields, monthly, percent a year, since 2019 (OECD). France's yield rose from 3.7% in June 2026 to 4.9% in October, above Italy's 4.7%. France paid more than Italy only in December 2025, January 2026 and July to October 2026, since Italy's long-term series starts in 1991. Germany 3.4%.",
       "resourceName": "monthly",
       "specType": "plot",
       "spec": {
