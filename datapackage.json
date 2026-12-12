@@ -149,6 +149,9 @@
       "resourceName": "monthly",
       "specType": "plot",
       "spec": {
+        "dateFields": [
+          "date"
+        ],
         "height": 380,
         "marginLeft": 44,
         "marginRight": 90,
