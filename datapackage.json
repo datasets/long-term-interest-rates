@@ -1,7 +1,7 @@
 {
   "name": "long-term-interest-rates",
   "title": "Long-term Interest Rates (10-year Government Bond Yields) by Country",
-  "description": "Monthly long-term interest rates, mostly 10-year government bond yields, for 46 countries and the euro area, from 1953 to November 2026, with short-term rates, from the OECD. Since December 2025 France's bonds have at times yielded more than Italy's, and in 2026 US and Japanese yields reached their highest in more than 20 years.",
+  "description": "Since December 2025 France's bonds have at times yielded more than Italy's, and in 2026 US and Japanese yields reached their highest in more than 20 years. Monthly long-term interest rates, mostly 10-year government bond yields, for 46 countries and the euro area, from 1953 to November 2026, with short-term rates, from the OECD.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
