@@ -2,7 +2,7 @@ Government bond yields are the highest in a generation. In October 2026 the 10-y
 
 ## What stands out
 
-- **France's bonds now yield more than Italy's.** France's 10-year yield rose from 3.7% in June 2026 to 4.9% in October, above Italy's 4.7%. In the OECD data, whose long-term series for Italy starts in 1991, France's yield was above Italy's only in December 2025, January 2026 and July to October 2026. France is also above Spain and Greece; Germany paid 3.4%.
+- **France's bonds yielded more than Italy's in late 2026.** France's 10-year yield rose from 3.7% in June 2026 to 4.9% in October, above Italy's 4.7%. In the OECD data, whose long-term series for Italy starts in 1991, France's yield was above Italy's only in December 2025, January 2026 and July to October 2026. France is also above Spain and Greece; Germany paid 3.4%.
 - **From below zero to 5% in seven years.** In August 2019, 15 countries, including Germany, France, Japan, Switzerland and the Netherlands, had negative 10-year yields: investors paid those governments to lend to them. By November 2026 Germany paid 3.3% and France 4.8%.
 - **Still far from the peaks of the early 1980s.** US yields peaked at 15.3% in September 1981 and Britain's at 16.3% in October 1981.
 - **Who pays least and most.** In October 2026 Switzerland paid 0.5% and China 1.7%; Colombia 13.3%, Brazil 9.3%, Mexico 9.3% and South Africa 8.9%.

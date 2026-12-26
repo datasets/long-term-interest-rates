@@ -15,7 +15,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ARCHIVE = join(dirname(fileURLToPath(import.meta.url)), "..", "archive");
-const UA = "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)";
+const UA = "DataHub (+https://datahub.io)";
 const API = "https://sdmx.oecd.org/public/rest";
 // REF_AREA.FREQ.MEASURE.UNIT_MEASURE.ACTIVITY.ADJUSTMENT.TRANSFORMATION.TIME_HORIZ.METHODOLOGY
 const KEY = ".M+A.IRLT+IR3TIB......";

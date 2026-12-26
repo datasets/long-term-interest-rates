@@ -140,7 +140,7 @@
   "views": [
     {
       "name": "france-italy-germany",
-      "title": "France's bonds now yield more than Italy's",
+      "title": "In late 2026 France's bonds yielded more than Italy's",
       "description": "10-year government bond yields, monthly, percent a year, since 2019 (OECD). France's yield rose from 3.7% in June 2026 to 4.9% in October, above Italy's 4.7%. France paid more than Italy only in December 2025, January 2026 and July to October 2026, since Italy's long-term series starts in 1991. Germany 3.4%.",
       "resourceName": "monthly",
       "specType": "plot",
