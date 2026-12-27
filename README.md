@@ -1,4 +1,4 @@
-Government bond yields are the highest in a generation. In October 2026 the 10-year US Treasury yield averaged 5.1%, its highest since 2002; Britain paid 5.3%, its highest since 2007; and in September Japan's yield reached 3.05%, its highest since 1996. In 2021 the three averaged 1.4%, 0.8% and 0.1%. This dataset gives the OECD's monthly long-term interest rates, mostly 10-year government bond yields, for 46 countries and the euro area, from 1953 for the US to November 2026, with short-term interest rates beside them.
+In autumn 2026 government bond yields in the US, France and Japan reached their highest in more than 20 years. In October 2026 the 10-year US Treasury yield averaged 5.1%, its highest since 2002; Britain paid 5.3%, its highest since 2007; and in September Japan's yield reached 3.05%, its highest since 1996. In 2021 the three averaged 1.4%, 0.8% and 0.1%. This dataset gives the OECD's monthly long-term interest rates, mostly 10-year government bond yields, for 46 countries and the euro area, from 1953 for the US to November 2026, with short-term interest rates beside them.
 
 ## What stands out
 
@@ -12,7 +12,7 @@ Government bond yields are the highest in a generation. In October 2026 the 10-y
 - `data/interest-rates-monthly.csv`: one row per country and month, 24,132 rows. Long-term interest rate (in most countries the 10-year government bond yield) and short-term rate (usually the 3-month interbank rate), both in percent a year, with series-break flags.
 - `data/interest-rates-annual.csv`: the OECD's annual averages, 1,937 rows.
 
-Series start at different dates: 1953 for the US, the 1950s for Belgium, Canada, Switzerland, Germany and South Africa, 1991 for Italy, and the 2000s or later for many others (long-term rates; short-term series start and end at other dates). A blank means the OECD has no value. The long-term series for Russia ends in June 2018, Iceland in August 2022 and Indonesia in December 2024. `long_term_break` and `short_term_break` mark the 12 months (and matching years) where the OECD flags a break in a series, such as France in 1968 and 1986 or Canada in 1982.
+Series start at different dates: 1953 for the US, the 1950s for Belgium, Canada, Switzerland, Germany, South Africa and the Netherlands, 1991 for Italy, and the 2000s or later for many others (long-term rates; short-term series start and end at other dates). A blank means the OECD has no value. The long-term series for Russia ends in June 2018, Iceland in August 2022 and Indonesia in December 2024. `long_term_break` and `short_term_break` mark the 12 months (and matching years) where the OECD flags a break in a series, such as France in 1968 and 1986 or Canada in 1982.
 
 ## Caveats
 
