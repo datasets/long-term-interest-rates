@@ -155,7 +155,11 @@
         },
         "y": {
           "grid": true,
-          "label": "10-year bond yield (% a year)"
+          "label": "10-year bond yield (% a year)",
+          "domain": [
+            -1,
+            5.5
+          ]
         },
         "marks": [
           {
@@ -256,8 +260,8 @@
             "type": "text",
             "staticData": [
               {
-                "date": "2026-11-01",
-                "v": 3.296,
+                "date": "2024-07-01",
+                "v": 2.0,
                 "label": "Germany"
               }
             ],
@@ -265,8 +269,8 @@
             "y": "v",
             "text": "label",
             "dx": 0,
-            "dy": 22,
-            "textAnchor": "end",
+            "dy": 14,
+            "textAnchor": "middle",
             "fill": "#6b7280"
           }
         ]
